@@ -1,12 +1,13 @@
 package java_practice.EmployeeManagement;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         EmployeeService employeeService = new EmployeeService();
         int choice;
         while (true) {
@@ -97,14 +98,15 @@ public class Main {
                         // +"ID: "
                         // +scanner.nextInt()
                 );
-                employeeService.updateEmployeeInfo(0, null, 0, 0);  
+                // employeeService.updateEmployeeInfo(0, null, 0, 0);  
+                int employeeId = scanner.nextInt();
                 System.out.println("変更後の名前を入力してください: ");
                 String newName = scanner.next();
                 System.out.println("変更後の年齢を入力してください: ");
                 int newAge = scanner.nextInt();
                 System.out.println("変更後の給与を入力してください: ");
                 double newSalary = scanner.nextDouble();
-                employeeService.updateEmployeeInfo(scanner.nextInt(), newName, newAge, newSalary);
+                employeeService.updateEmployeeInfo(employeeId, newName, newAge, newSalary);
                 System.out.println("社員情報を変更しました。");
                 break;
             case 5:

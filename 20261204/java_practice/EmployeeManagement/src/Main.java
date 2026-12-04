@@ -1,8 +1,9 @@
-package java_practice.src;
+package java_practice.EmployeeManagement.src;
 import java.util.ArrayList;
 import java.util.List;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 
 public class Main {
@@ -84,21 +85,22 @@ public class Main {
                 System.out.println("社員を登録しました。");
                 break;
             case 3:
-                System.out.println("選択:3\n"
+                try {
+                    System.out.println("選択:3\n"
                     +"検索する社員のIDを入力してください。\n"
                     // +"ID: "
                     // +scanner.nextInt()
                 );
-                try {
+                
                     if (employeeService.exploreEmployeeById(scanner.nextInt())) {
                         System.out.println("社員情報を表示しました。");
                     }
                 } catch (InputMismatchException e) {
                     System.out.println("無効なIDです。");
                 }
-                catch (NullPointerException e) {
-                    System.out.println("社員が見つかりませんでした。");
-                }
+                // catch (NullPointerException e) {
+                //     System.out.println("社員が見つかりませんでした。");
+                // }
                 catch (Exception e) {
                     System.out.println("エラーが発生しました: " + e.getMessage());
                 }

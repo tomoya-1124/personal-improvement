@@ -1,4 +1,4 @@
-package java_practice.src;
+package java_practice.EmployeeManagement.src;
 
 public class Manager extends Employee {
     private int managementAllowace;

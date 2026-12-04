@@ -1,4 +1,4 @@
-package java_practice.EmployeeManagement;
+package java_practice.src;
 
 public class Employee {
     private final int employeeId;

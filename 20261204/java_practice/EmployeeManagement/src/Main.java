@@ -89,8 +89,18 @@ public class Main {
                     // +"ID: "
                     // +scanner.nextInt()
                 );
-                if (employeeService.exploreEmployeeById(scanner.nextInt())) {
-                    System.out.println("社員情報を表示しました。");
+                try {
+                    if (employeeService.exploreEmployeeById(scanner.nextInt())) {
+                        System.out.println("社員情報を表示しました。");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("無効なIDです。");
+                }
+                catch (NullPointerException e) {
+                    System.out.println("社員が見つかりませんでした。");
+                }
+                catch (Exception e) {
+                    System.out.println("エラーが発生しました: " + e.getMessage());
                 }
                 break;
             case 4:
